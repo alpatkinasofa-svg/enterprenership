@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Work-life balance — Скоро</title>
+	<style>
+		@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap');
+		
+		:root{
+			--beige:#f5efe6;
+			--pink:#f59fe3;
+			--green:#ade66d;
+			--text:#2a2a2a;
+			--light-green:#ade66d;
+			--white:#ffffff;
+		}
+		*{box-sizing:border-box}
+		html,body{height:100%}
+		body{
+			margin:0;
+			font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+			background:var(--beige);
+			color:var(--text);
+			display:flex;
+			align-items:flex-start;
+			justify-content:center;
+			border-top:80px solid var(--pink);
+			position:relative;
+		}
+		.page{
+			width:100%;
+			border-bottom:80px solid var(--pink);
+		}
+
+		/* Decorative incomplete circles */
+		.decorative-circles{
+			position:absolute;
+			top:-40px;
+			left:0;
+			right:0;
+			height:80px;
+			z-index:10;
+		}
+		.circle-left{
+			position:absolute;
+			left:-60px;
+			top:-10px;
+			width:120px;
+			height:120px;
+			background:var(--pink);
+			border-radius:50%;
+			opacity:0.8;
+		}
+		.circle-right{
+			position:absolute;
+			right:-50px;
+			top:-5px;
+			width:100px;
+			height:100px;
+			background:var(--light-green);
+			border-radius:50%;
+			opacity:0.8;
+		}
+
+		/* Top navigation bar */
+		.top-nav{
+			position:fixed;
+			top:0;
+			left:0;
+			right:0;
+			height:80px;
+			background:var(--pink);
+			display:flex;
+			align-items:center;
+			justify-content:center;
+			z-index:100;
+		}
+		.nav-buttons{
+			display:flex;
+			gap:30px;
+		}
+		.nav-button{
+			color:var(--beige);
+			font-weight:700;
+			font-size:18px;
+			text-decoration:none;
+			padding:8px 16px;
+			border-radius:8px;
+			transition:background .2s ease;
+		}
+		.nav-button:hover{
+			background:rgba(255,255,255,.2);
+		}
+
+		/* Bottom contacts bar */
+		.bottom-nav{
+			height:80px;
+			background:var(--pink);
+			display:flex;
+			align-items:center;
+			justify-content:flex-end;
+			padding-right:40px;
+			gap:20px;
+		}
+		.social-button{
+			width:40px;
+			height:40px;
+			border-radius:50%;
+			background:var(--beige);
+			display:flex;
+			align-items:center;
+			justify-content:center;
+			text-decoration:none;
+			font-size:20px;
+			color:var(--pink);
+			overflow:hidden;
+		}
+		.social-button img{
+			width:100%;
+			height:100%;
+			object-fit:cover;
+		}
+
+		/* Top section */
+		.wrapper{
+			text-align:center;
+			padding:48px 20px 24px;
+			width:min(920px, 92vw);
+			margin:0 auto;
+			margin-top:40px;
+		}
+		.coming-soon{
+			color:var(--pink);
+			font-size:17px;
+			font-weight:700;
+			font-family:'Fredoka', cursive;
+			letter-spacing:.12em;
+			text-transform:lowercase;
+			margin:0 0 12px 0;
+		}
+		h1{
+			color:var(--pink);
+			font-size: clamp(42px, 8vw, 96px);
+			line-height:1.05;
+			font-weight:800;
+			margin:0 0 18px 0;
+		}
+		.tagline{
+			color:var(--light-green);
+			font-size: clamp(17px, 2.7vw, 25px);
+			font-weight:700;
+			font-family:'Fredoka', cursive;
+			margin:0 0 28px 0;
+		}
+		.cta{
+			display:inline-flex;
+			align-items:center;
+			justify-content:center;
+			padding:16px 28px;
+			border-radius:999px;
+			background:var(--light-green);
+			color:var(--pink);
+			font-weight:800;
+			font-size:18px;
+			border:2px solid rgba(0,0,0,0.05);
+			cursor:pointer;
+			text-decoration:none;
+			transition: transform .06s ease, box-shadow .2s ease;
+			box-shadow:0 8px 20px rgba(0,0,0,.08);
+		}
+		.cta:active{ transform:translateY(1px) scale(.99) }
+		.hint{
+			color:var(--pink);
+			font-size:17px;
+			font-weight:700;
+			font-family:'Fredoka', cursive;
+			margin:14px 0 0 0;
+		}
+
+		/* Main content section with circular photo and text frame */
+		.main-content{
+			padding:60px 20px;
+			width:min(1100px, 94vw);
+			margin:0 auto;
+			display:grid;
+			grid-template-columns:1fr 1fr;
+			gap:60px;
+			align-items:center;
+		}
+		.circular-photo{
+			width:min(300px, 40vw);
+			height:min(300px, 40vw);
+			border-radius:50%;
+			border:4px solid var(--pink);
+			overflow:hidden;
+			margin:0 auto;
+			box-shadow:0 15px 35px rgba(0,0,0,.15);
+		}
+		.circular-photo img{
+			width:100%;
+			height:100%;
+			object-fit:cover;
+		}
+		.text-frame{
+			background:var(--white);
+			border:3px solid var(--pink);
+			border-radius:20px;
+			padding:30px;
+			box-shadow:0 15px 35px rgba(0,0,0,.1);
+		}
+		.text-frame p{
+			color:var(--pink);
+			font-size:18px;
+			font-weight:400;
+			font-style:italic;
+			font-family:'Fredoka', cursive;
+			line-height:1.6;
+			margin:0;
+			text-align:left;
+		}
+
+		/* Section divider */
+		.section-divider{
+			width:100%;
+			height:2px;
+			background:linear-gradient(90deg, transparent, var(--pink), transparent);
+			margin:60px 0;
+			position:relative;
+		}
+		.section-number{
+			position:absolute;
+			top:-15px;
+			left:50%;
+			transform:translateX(-50%);
+			background:var(--beige);
+			color:var(--pink);
+			font-size:24px;
+			font-weight:bold;
+			width:30px;
+			height:30px;
+			border-radius:50%;
+			display:flex;
+			align-items:center;
+			justify-content:center;
+			border:2px solid var(--pink);
+		}
+
+		/* Bottom split section */
+		.section-bottom{
+			padding:80px 20px 96px;
+			margin-top:80px;
+			border-top:1px dashed rgba(0,0,0,.08);
+		}
+		.split{
+			display:grid;
+			grid-template-columns: 1fr 1.1fr;
+			gap:36px;
+			align-items:center;
+			width:min(1100px, 94vw);
+			margin:0 auto;
+		}
+
+		/* Phone frame for photos */
+		.phone{
+			width:min(340px, 42vw);
+			aspect-ratio: 3 / 5.2;
+			margin:0 auto;
+			border-radius:28px;
+			background:#ffe6fb;
+			border:3px solid var(--pink);
+			position:relative;
+			box-shadow:0 12px 28px rgba(0,0,0,.08);
+			padding:8%;
+		}
+		.phone img{
+			width:100%;
+			height:100%;
+			object-fit:cover;
+			border-radius:22px;
+		}
+
+		.big-title{
+			color:var(--pink);
+			font-size:clamp(40px, 7vw, 100px);
+			line-height:1.02;
+			font-weight:800;
+			letter-spacing:.02em;
+			margin:0 0 8px 0;
+		}
+		.big-title + .big-title{ margin-top:-6px }
+		.subhand{
+			color:var(--pink);
+			font-size:clamp(18px, 2.6vw, 28px);
+			font-style:italic;
+			opacity:.95;
+			margin:10px 0 18px;
+		}
+
+		.download-row{
+			display:flex;
+			align-items:center;
+			gap:14px;
+			justify-content:flex-start;
+			flex-wrap:wrap;
+			margin:8px 0 12px;
+		}
+		.badges{
+			display:flex;
+			gap:12px;
+			flex-wrap:wrap;
+			margin:8px 0 18px;
+		}
+		.store-badge{
+			height:42px;
+			padding:0 14px;
+			border-radius:10px;
+			background:#ffffff;
+			border:1px solid rgba(0,0,0,.08);
+			display:inline-flex;
+			align-items:center;
+			justify-content:center;
+			color:#111;
+			font-weight:700;
+			font-size:14px;
+			box-shadow:0 4px 10px rgba(0,0,0,.06);
+		}
+		.signup{
+			display:inline-flex;
+			align-items:center;
+			justify-content:center;
+			min-width:220px;
+			padding:16px 30px;
+			border-radius:999px;
+			background:var(--light-green);
+			color:var(--pink);
+			font-weight:900;
+			font-size:22px;
+			text-decoration:none;
+			box-shadow:0 10px 22px rgba(0,0,0,.10);
+			border:2px solid rgba(0,0,0,.05);
+			transition: transform .06s ease;
+			position:relative;
+		}
+		.signup:active{ transform:translateY(1px) scale(.99) }
+
+		/* Info section */
+		.section-info{padding:64px 20px 96px}
+		.info-grid{
+			display:grid; grid-template-columns:1.2fr .9fr;
+			gap:36px; align-items:center;
+			width:min(1100px, 94vw); margin:0 auto;
+		}
+		.scribble{
+			color:var(--pink);
+			font-size:clamp(18px,2.6vw,28px);
+			font-family:"Segoe Script","Bradley Hand","Comic Sans MS",cursive;
+			line-height:1.35; margin:0 0 18px 0;
+		}
+		.scribble-big{
+			color:var(--pink);
+			font-size:clamp(42px,8vw,92px);
+			font-weight:800; letter-spacing:.02em; line-height:1.02;
+			margin:18px 0;
+		}
+		.scribble-xl{
+			color:var(--pink);
+			font-size:clamp(36px,7vw,80px);
+			font-weight:800; letter-spacing:.02em; line-height:1.02; margin:0;
+		}
+
+		/* Phone photo without frame */
+		.phone-photo{
+			width:min(340px, 42vw);
+			margin:0 auto;
+			border-radius:28px;
+			background:#ffe6fb;
+			border:3px solid var(--pink);
+			box-shadow:0 12px 28px rgba(0,0,0,.08);
+			padding:8%;
+		}
+		.phone-photo img{
+			display:block;
+			width:100%;
+			height:auto;
+			border-radius:22px;
+			box-shadow:inset 0 0 0 2px rgba(0,0,0,.06);
+		}
+
+		/* New sections with framed content */
+		.feature-section{
+			padding:60px 20px;
+			width:min(1100px, 94vw);
+			margin:0 auto;
+		}
+		.feature-grid{
+			display:grid;
+			grid-template-columns:1fr 1fr;
+			gap:40px;
+			align-items:center;
+		}
+		.feature-list{
+			color:var(--pink);
+			font-size:23px;
+			font-weight:700;
+			font-family:'Fredoka', cursive;
+			line-height:1.8;
+		}
+		.feature-list ul{
+			margin:0;
+			padding-left:20px;
+		}
+		.feature-text{
+			color:var(--pink);
+			font-size:24px;
+			font-weight:400;
+			font-style:italic;
+			font-family:'Fredoka', cursive;
+			line-height:1.6;
+			margin:20px 0;
+		}
+		.content-frame{
+			background:var(--white);
+			border:3px solid var(--pink);
+			border-radius:15px;
+			padding:25px;
+			box-shadow:0 10px 25px rgba(0,0,0,.08);
+			margin:20px 0;
+		}
+
+		/* Flower frame for photos without phone frame */
+		.flower-frame{
+			width:min(300px, 40vw);
+			margin:0 auto;
+			position:relative;
+		}
+		.flower-frame::before{
+			content:"";
+			position:absolute;
+			top:-20px; left:-20px; right:-20px; bottom:-20px;
+			background:var(--pink);
+			border-radius:50% 40% 50% 40%;
+			transform:rotate(15deg);
+			z-index:-1;
+		}
+		.flower-frame::after{
+			content:"";
+			position:absolute;
+			top:-10px; left:-10px; right:-10px; bottom:-10px;
+			background:var(--beige);
+			border-radius:40% 50% 40% 50%;
+			transform:rotate(-15deg);
+			z-index:-1;
+		}
+		.flower-frame img{
+			width:100%;
+			height:auto;
+			border-radius:16px;
+			position:relative;
+			z-index:2;
+		}
+
+		/* Regular text style */
+		.regular-text{
+			color:var(--pink);
+			font-size:24px;
+			font-weight:400;
+			font-style:italic;
+			font-family:'Fredoka', cursive;
+			line-height:1.5;
+		}
+
+		/* Final registration button */
+		.final-cta{
+			padding:60px 20px;
+			text-align:center;
+		}
+		.final-button{
+			display:inline-flex;
+			align-items:center;
+			justify-content:center;
+			padding:20px 40px;
+			border-radius:999px;
+			background:var(--light-green);
+			color:var(--pink);
+			font-weight:900;
+			font-size:clamp(18px, 3vw, 24px);
+			text-decoration:none;
+			box-shadow:0 12px 28px rgba(0,0,0,.15);
+			border:2px solid rgba(0,0,0,.05);
+			transition: transform .06s ease;
+		}
+		.final-button:active{ transform:translateY(1px) scale(.99) }
+
+		/* Left-aligned sections */
+		.left-aligned{
+			width:min(1100px, 94vw);
+			margin:0 auto;
+			padding-left:20%;
+		}
+
+		@media (max-width:960px){
+			.main-content{ grid-template-columns:1fr; gap:40px }
+			.split{ grid-template-columns:1fr; gap:28px }
+			.download-row{ justify-content:center }
+			.info-grid{ grid-template-columns:1fr; gap:22px }
+			.signup{ width:100% }
+			.feature-grid{ grid-template-columns:1fr; gap:30px }
+			.top-nav{ padding:0 20px; gap:20px }
+			.nav-buttons{ gap:15px }
+			.nav-button{ font-size:16px; padding:6px 12px }
+			.left-aligned{ padding-left:20px }
+		}
+	</style>
+</head>
+<body>
+	<!-- Decorative incomplete circles -->
+	<div class="decorative-circles">
+		<div class="circle-left"></div>
+		<div class="circle-right"></div>
+	</div>
+
+	<!-- Top navigation -->
+	<div class="top-nav">
+		<div class="nav-buttons">
+			<a href="#about" class="nav-button">О проекте</a>
+			<a href="#faq" class="nav-button">FAQ</a>
+			<a href="#news" class="nav-button">Новости</a>
+			<a href="#contacts" class="nav-button">Контакты</a>
+		</div>
+	</div>
+
+	<div class="page">
+		<!-- TOP -->
+		<main class="wrapper">
+			<p class="coming-soon">скоро</p>
+			<h1>Work-life balance</h1>
+			<p class="tagline">приложение для поиска работы для студентов</p>
+
+			<a href="https://forms.gle/HGmsk5n1jbNrjJN9A" class="cta">подписаться на обновления</a>
+			<p class="hint">заполните профиль, чтобы быть в курсе последних обновлений</p>
+		</main>
+
+		<!-- Main content section with circular photo and text frame -->
+		<section class="main-content">
+			<div class="circular-photo">
+				<img src="C:\Users\Софья\Documents\Новая папка\images\Страница 5 _ Векторы на тему «Мыслительная идея» — скачивайте бесплатные векторы высокого качества на Freepik _ Freepik.jpg" alt="App concept" />
+			</div>
+			<div class="text-frame">
+				<p>Приложение включает в себя все наиболее релевантные для студентов вакансии, которые легко можно совмещать с учебным процессом: частичная занятость, проектная работа, онлайн вакансии. Мы сотрудничаем с такими партнерами, как: Золотое Яблоко, Подружка, Этлон, Coffee Like, ВкусВилл, Lime, Sinsey, MAAG и многими другими. Доступны задания по копирайтингу, созданию карточек товаров, презентаций, сайтов, back-end разработке. Поиск подходящих вакансий облегчает возможность настройки фильтров - по величине оплаты, по месту работы, по дате, по длительности, по категории. Для уточнения деталей и согласования графиков, правок по проектам для пользователей доступны чаты с работодателями. Больше не нужно ждать конца месяца для получения зарплаты - деньги доступны для получения сразу после задания благодаря моментальным выплатам через приложение. А в случае каких-то неполадок, всегда можно написать или позвонить в поддержку - она доступна для пользователей 24/7!</p>
+			</div>
+		</section>
+
+		<!-- Section divider -->
+		<div class="section-divider">
+			<div class="section-number">1</div>
+		</div>
+
+		<!-- BOTTOM: phone left, STAY FLEXIBLE right -->
+		<section class="section-bottom">
+			<div class="split">
+				<div>
+					<div class="phone" aria-label="App phone mockup">
+						<img src="C:\Users\Софья\Documents\Новая папка\images\Снимок экрана 2025-10-14 172912.png" alt="App screen preview" />
+					</div>
+				</div>
+
+				<div>
+					<h2 class="big-title">ОСТАВАЙТЕСЬ</h2>
+					<h2 class="big-title">ГИБКИМИ</h2>
+					<p class="subhand">найдите работу для себя!</p>
+
+					<div class="download-cta">
+						<div class="download-row">
+							<span class="download-text" style="color:#212121;opacity:.75;font-weight:700;">Скоро загрузка</span>
+						</div>
+						<div class="badges" aria-label="Store badges (coming soon)">
+							<div class="store-badge">Google Play</div>
+							<div class="store-badge">App&nbsp;Store</div>
+						</div>
+					</div>
+
+					<a href="https://forms.gle/HGmsk5n1jbNrjJN9A" class="signup">РЕГИСТРАЦИЯ</a>
+				</div>
+			</div>
+		</section>
+
+		<!-- INFO SECTION BELOW -->
+		<section class="section-info">
+			<div class="info-grid">
+				<div>
+					<p class="scribble">Больше не нужно просматривать тысячи разных сайтов</p>
+					<p class="scribble">чтобы найти подходящую подработку!</p>
+
+					<h3 class="scribble-big">ВСЁ,</h3>
+					<h3 class="scribble-big">ЧТО НУЖНО,</h3>
+					<h3 class="scribble-xl">В ОДНОМ МЕСТЕ</h3>
+				</div>
+				<div>
+					<div class="phone" aria-label="App screen">
+						<img src="C:\Users\Софья\Documents\Новая папка\images\Снимок экрана 2025-10-13 165026.png" alt="App screen preview" />
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Features list -->
+		<section class="feature-section">
+			<div class="feature-grid">
+				<div>
+					<div class="flower-frame" aria-label="App screen">
+						<img src="C:\Users\Софья\Documents\Новая папка\images\Без названия (1).jpg" alt="App screen preview" />
+					</div>
+				</div>
+				<div class="content-frame">
+					<div class="feature-list">
+						<ul>
+							<li>частичная занятость</li>
+							<li>репетиторство</li>
+							<li>копирайт</li>
+							<li>проектная работа</li>
+							<li>работа в сфере IT</li>
+							<li>сфера услуг</li>
+						</ul>
+						<p class="scribble">Все задания уже на твоем главном экране</p>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Filters section -->
+		<section class="feature-section">
+			<div class="feature-grid" style="padding-left:10%;">
+				<div>
+					<div class="phone" aria-label="Filters screen">
+						<img src="C:\Users\Софья\Documents\Новая папка\images\Снимок экрана 2025-10-14 в 17.27.06.png" alt="Filters screen" />
+					</div>
+				</div>
+				<div class="content-frame">
+					<p class="feature-text">Настрой фильтры, которые избавят от долгих часов поиска!</p>
+					<div class="feature-list">
+						<ul>
+							<li>оплата</li>
+							<li>место</li>
+							<li>длительность задания</li>
+							<li>сфера деятельности</li>
+							<li>дата</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Contact section -->
+		<section class="feature-section">
+			<div class="left-aligned" style="padding-left:15%;">
+				<div class="feature-grid" style="grid-template-columns:1fr 1fr; gap:40px;">
+					<div class="content-frame">
+						<p class="feature-text">Свяжись с работодателем для уточнения деталей, согласования графика или получения фидбека на выполненную работу -></p>
+					</div>
+					<div>
+						<div class="phone" aria-label="Contact screen">
+							<img src="C:\Users\Софья\Documents\Новая папка\images\Снимок экрана 2025-10-14 в 17.27.38.png" alt="Contact screen" />
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Payment section -->
+		<section class="feature-section">
+			<div class="left-aligned" style="padding-left:10%; position:relative;">
+				<div class="feature-grid" style="grid-template-columns:1fr 1fr; gap:40px;">
+					<div>
+						<div class="phone" aria-label="Payment screen">
+							<img src="C:\Users\Софья\Documents\Новая папка\images\Снимок экрана 2025-10-14 в 17.27.24.png" alt="Payment screen" />
+						</div>
+					</div>
+					<div class="content-frame">
+						<p class="feature-text">Сразу после завершения задания выведи средства на выбранную карту</p>
+						<p class="scribble">Больше не нужно ждать. Завершил задание - получил деньги !</p>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Support section -->
+		<section class="feature-section">
+			<div class="feature-grid">
+				<div class="content-frame">
+					<p class="feature-text">В случае любых неполадок и проблем всегда можно обратиться в поддержку, опытные операторы команды поддержки найдут ответ на любой вопрос</p>
+				</div>
+				<div>
+					<div class="flower-frame" aria-label="Support screen">
+						<img src="C:\Users\Софья\Documents\Новая папка\images\Снимок экрана 2025-10-14 180708.png" alt="Support screen" />
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Profile section -->
+		<section class="feature-section">
+			<div class="left-aligned" style="padding-left:10%;">
+				<div class="feature-grid" style="grid-template-columns:1fr 1fr; gap:40px;">
+					<div>
+						<div class="phone" aria-label="Profile screen">
+							<img src="C:\Users\Софья\Documents\Новая папка\images\Снимок экрана 2025-10-14 в 17.28.20.png" alt="Profile screen" />
+						</div>
+					</div>
+					<div class="content-frame">
+						<p class="regular-text">Загружай необходимые документы, отслеживай свой рейтинг, настраивай приложение и следи за акциями, специальными программами и предложениями у себя в профиле</p>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Referral section -->
+		<section class="feature-section">
+			<div class="feature-grid">
+				<div class="content-frame">
+					<p class="regular-text">Участвуй в реферальной программе, приглашай друзей и получай бонусы и специальные офферы</p>
+				</div>
+				<div>
+					<div class="flower-frame" aria-label="Referral screen">
+						<img src="C:\Users\Софья\Documents\Новая папка\images\Снимок экрана 2025-10-14 182610.png" alt="Referral screen" />
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Final CTA -->
+		<section class="final-cta">
+			<a href="https://forms.gle/HGmsk5n1jbNrjJN9A" class="final-button">ЗАРЕГИСТРИРОВАТЬСЯ УЖЕ СЕЙЧАС</a>
+		</section>
+
+		<!-- Bottom contacts -->
+		<div class="bottom-nav">
+			<a href="#" class="social-button">
+				<img src="C:\Users\Софья\Documents\Новая папка\images\Без названия (3).jpg" alt="Social 1" />
+			</a>
+			<a href="#" class="social-button">
+				<img src="C:\Users\Софья\Documents\Новая папка\images\Без названия (2).jpg" alt="Social 2" />
+			</a>
+			<a href="#" class="social-button">
+				<img src="C:\Users\Софья\Documents\Новая папка\images\google logo.jpg" alt="Google" />
+			</a>
+		</div>
+	</div>
+</body>
+</html>
